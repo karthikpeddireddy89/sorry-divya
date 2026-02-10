@@ -1,0 +1,79 @@
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const messageText = document.getElementById("messageText");
+  const questionText = document.getElementById("questionText");
+  const noteText = document.getElementById("noteText");
+  const mainCard = document.getElementById("mainCard");
+
+  let noClicks = 0;
+
+  // Make "No" button run away + escalate messages
+  noBtn.addEventListener("mouseover", () => {
+    noClicks++;
+
+    const cardRect = mainCard.getBoundingClientRect();
+    const maxX = cardRect.width - noBtn.offsetWidth - 20;
+    const maxY = cardRect.height - noBtn.offsetHeight - 80;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + 40 + "px";
+
+    // Escalating playful guilt-trip messages
+    if (noClicks === 3) {
+      questionText.textContent = "Divya… really? 😭";
+    }
+    if (noClicks === 6) {
+      questionText.textContent = "Divya please… I'm already sad 😢";
+    }
+    if (noClicks === 10) {
+      questionText.textContent = "Okay fine… now YOU apologize to me 😤😂";
+      messageText.textContent = "Say sorry! You’re bullying the poor No button!";
+      noteText.textContent = "(Click YES before the button files a complaint.)";
+    }
+  });
+
+  // When she clicks "Yes"
+  yesBtn.addEventListener("click", () => {
+    messageText.textContent =
+      "Thank you, Divya. I’ll spend every day proving how much you mean to me. 💗";
+    questionText.textContent =
+      "Hug (and proper reaction) pending… to be delivered in person. 🤍";
+    noteText.textContent =
+      "You can always remind me of this page if I ever forget how lucky I am.";
+    noBtn.classList.add("hidden");
+    yesBtn.textContent = "I love you 💞";
+
+    createBurstHearts();
+  });
+
+  // Floating hearts on click
+  document.addEventListener("click", (e) => {
+    createFloatingHeart(e.clientX, e.clientY);
+  });
+
+  function createFloatingHeart(x, y) {
+    const heart = document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.style.left = x - 9 + "px";
+    heart.style.top = y - 9 + "px";
+    heart.style.animation = "floatUp 1.2s ease-out forwards";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1200);
+  }
+
+  function createBurstHearts() {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        createFloatingHeart(
+          cx + (Math.random() - 0.5) * 120,
+          cy + (Math.random() - 0.5) * 80
+        );
+      }, i * 80);
+    }
+  }
+</script>
